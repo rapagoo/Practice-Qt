@@ -16,6 +16,9 @@
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QTabWidget" name="pTabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
      <widget class="QWidget" name="pTab1">
       <attribute name="title">
        <string>Tab 1</string>
@@ -24,6 +27,11 @@
      <widget class="QWidget" name="pTab2">
       <attribute name="title">
        <string>Tab 2</string>
+      </attribute>
+     </widget>
+     <widget class="QWidget" name="pTab3">
+      <attribute name="title">
+       <string>Tab 3</string>
       </attribute>
      </widget>
     </widget>

@@ -89,13 +89,16 @@ void Tab1DeviceControl::updateCheckBoxSlot(int keyNo)
         }
     }
     ui->pDialLed->setValue(lcdData);
-
+    QString strSendLed = "[KSH_LIN]KEY@0x"+QString::number(lcdData,16);
+    emit socketWriteDataSig(strSendLed);
 }
 void Tab1DeviceControl::updateCheckBoxMouseSlot(int keyNo)
 {
     lcdData ^=  0x01  << (keyNo - 1);
     ui->pLNKey->display(lcdData);
-    ui->pDialLed->setValue(lcdData);
+
+    QString strSendLed = "[KSH_LIN]KEY@0x"+QString::number(lcdData,16);
+    emit socketWriteDataSig(strSendLed);
 }
 
 void Tab1DeviceControl::on_pPBLedClear_clicked()
@@ -112,4 +115,7 @@ void Tab1DeviceControl::on_pPBKeyClear_clicked()
     }
     ui->pLNKey->display(0);
 }
-
+QDial *Tab1DeviceControl::getpDialLed()
+{
+    return ui->pDialLed;
+}

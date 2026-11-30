@@ -59,6 +59,24 @@ void Tab2SocketClient::on_pPBSend_clicked()
     QTime vQTime = QTime::currentTime();
     QString strTime = vQTime.toString() + " " + strRecvData;
     ui->pTERecvData->append(strTime);
+
+    //[KSH_QT]LED@0xff
+    strRecvData.replace("[","@");
+    strRecvData.replace("]","@");
+    //@KSH_QT@LED@0xff
+    QStringList strList = strRecvData.split("@");
+    //strList[0] = ""
+    //strList[1] = "KSH_QT"
+    //strList[2] = "LED"
+    //strList[3] = "0xff"
+    if(strList[2].compare("LED") == 0)
+    {
+        bool bFlag;
+        int ledNo = strList[3].toInt(&bFlag, 16);
+        if(bFlag)
+            emit ledWriteSig(ledNo);
+    }
+
 }
 void Tab2SocketClient::on_pLERecvId_selectionChanged()
 {
@@ -75,3 +93,7 @@ void Tab2SocketClient::on_pLESendMsg_selectionChanged()
     pKeyboard->show();
 }
 
+SocketClient *Tab2SocketClient::getpSocketClient()
+{
+    return pSocketClient;
+}

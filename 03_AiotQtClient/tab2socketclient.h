@@ -19,6 +19,7 @@ class Tab2SocketClient : public QWidget
 public:
     explicit Tab2SocketClient(QWidget *parent = nullptr);
     ~Tab2SocketClient();
+    SocketClient *getpSocketClient();
 
 private slots:
     void on_pPBRecvDataClear_clicked();
@@ -34,6 +35,9 @@ private:
     Ui::Tab2SocketClient *ui;
     SocketClient *pSocketClient;
     Keyboard *pKeyboard;
+
+signals:
+    void ledWriteSig(int);
 };
 
 #endif // TAB2SOCKETCLIENT_H

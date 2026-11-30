@@ -6,6 +6,7 @@
 #include <QTimer>
 #include <QCheckBox>
 #include <QButtonGroup>
+#include <QDial>
 
 namespace Ui {
 class Tab1DeviceControl;
@@ -18,7 +19,7 @@ class Tab1DeviceControl : public QWidget
 public:
     explicit Tab1DeviceControl(QWidget *parent = nullptr);
     ~Tab1DeviceControl();
-
+    QDial *getpDialLed();
 private slots:
     void on_pPBTimerStart_clicked(bool checked);
     void updateDialValueSlot();
@@ -39,6 +40,9 @@ private:
     QCheckBox *pQCheckBox[8];
     int keyCount;
     unsigned char lcdData;
-};
 
+signals:
+    void socketWriteDataSig(QString);
+
+};
 #endif // TAB1DEVICECONTROL_H
