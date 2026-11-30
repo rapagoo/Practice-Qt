@@ -8,7 +8,7 @@ Raspberry Pi에서 돌아가는 IoT 클라이언트 앱을 탭 하나씩 늘려 
 - 모듈: `widgets`, `network`, `charts`, `sql`, `webenginewidgets`, OpenCV
 - 연결 대상: [Practice-RPi-BSP](https://github.com/rapagoo/Practice-RPi-BSP)의 ledkey 드라이버, [Practice-Linux](https://github.com/rapagoo/Practice-Linux)의 IoT 소켓 서버, mjpg-streamer
 
-> KCCI 수업 실습을 따라 작성한 코드가 바탕입니다. Qt 교재 예제 원본과 강사 배포본은 넣지 않았습니다.
+> KCCI 수업 실습을 따라 작성한 코드가 바탕입니다. Qt 교재 예제 원본은 넣지 않았고, 강사 배포본은 비교용으로 `reference/`에 따로 두었습니다.
 
 ## 실습 목록
 
@@ -32,6 +32,12 @@ Raspberry Pi에서 돌아가는 IoT 클라이언트 앱을 탭 하나씩 늘려 
 | 5 센서 DB | SQLite(`aiot.db`)에 저장하고 기간으로 조회 | `tab5sensordatabase.cpp` |
 | 6 웹카메라 | mjpg-streamer 스트림을 `QWebEngineView`로 표시 | `tab6webcamera.cpp` |
 | 7 OpenCV | 카메라 프레임을 스레드에서 받아 `QImage`로 표시 | `tab7camopencv.cpp`, `webcamthread.cpp` |
+
+### reference: 강사 제공 코드
+
+| 폴더 | 내용 |
+|---|---|
+| [reference/AiotQtClient_prof](reference/AiotQtClient_prof) | 탭 1~3(기기 제어, 소켓 클라이언트, 컨트롤 패널)까지의 강사 버전. `03_AiotQtClient`의 탭 3 커밋과 비교해 볼 수 있습니다 |
 
 ## 빌드
 
