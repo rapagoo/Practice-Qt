@@ -40,6 +40,8 @@ signals:
     void ledWriteSig(int);
     void tab3RecvDataSig(QStringList);
     void tab4RecvDataSig(QStringList);
+    void tab5RecvDataSig(QStringList);
+    void tab6RecvDataSig(QStringList);
 };
 
 #endif // TAB2SOCKETCLIENT_H

@@ -6,6 +6,8 @@
 #include <tab2socketclient.h>
 #include <tab3controlpannel.h>
 #include <tab4sensorchart.h>
+#include <tab5sensordatabase.h>
+#include <tab6webcamera.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -27,5 +29,7 @@ private:
     Tab2SocketClient *pTab2SocketClient;
     Tab3ControlPannel *pTab3ControlPannel;
     Tab4SensorChart *pTab4SensorChart;
+    Tab5SensorDatabase *pTab5SensorDatabase;
+    Tab6WebCamera *pTab6WebCamera;
 };
 #endif // MAINWIDGET_H

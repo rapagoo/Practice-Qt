@@ -13,9 +13,9 @@ class SocketClient : public QWidget
 {
     Q_OBJECT
     QTcpSocket *pQTcpSocket;
-    QString SERVERIP = "10.10.16.248";
+    QString SERVERIP = "10.10.16.60";
     int SERVERPORT = 5000;
-    QString LOGID = "KSH_ARD";
+    QString LOGID = "30";
     QString LOGPW = "PASSWD";
 
 public:

@@ -75,10 +75,13 @@ void Tab2SocketClient::on_pPBSend_clicked()
         int ledNo = strList[3].toInt(&bFlag, 16);
         if(bFlag)
             emit ledWriteSig(ledNo);
-    } else if((strList[2].indexOf("LAMP") != -1) || (strList[2].indexOf("PLUG") != -1)) {         //[KSH_QT]LAMPON
+    } else if(strList[2].indexOf("LAMP") != -1 || strList[2].indexOf("PLUG") != -1) {         //[KSH_QT]LAMPON
         emit tab3RecvDataSig(strList);
-    } else if(strList[2].indexOf("SENSOR") != -1) {         //[KSH_QT]SENSOR@50@40@30       ///[KSH_QT]SENSOR@cds@temp@humi
+    } else if(strList[2].indexOf("SENSOR") != -1) {         //[KSH_QT]SENSOR@50@40@30
         emit tab4RecvDataSig(strList);
+        emit tab5RecvDataSig(strList);
+    } else if(strList[2].indexOf("SNAPSHOT") != -1) {
+        emit tab6RecvDataSig(strList);
     }
 
 }

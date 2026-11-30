@@ -16,12 +16,20 @@ Tab4SensorChart::Tab4SensorChart(QWidget *parent)
     pen.setJoinStyle(Qt::MiterJoin);
     pIlluLine->setPen(pen);
 
+    pTempLine = new QLineSeries(this);
+    pTempLine->setName("Temp");
+    pen.setBrush(Qt::blue);
+    pTempLine->setPen(pen);
 
+    pHumiLine = new QLineSeries(this);
+    pHumiLine->setName("Humi");
+    pen.setBrush(Qt::green);
+    pHumiLine->setPen(pen);
 
     pQChart = new QChart();
     pQChart->addSeries(pIlluLine);
-
-
+    pQChart->addSeries(pTempLine);
+    pQChart->addSeries(pHumiLine);
     pQChart->createDefaultAxes();
     pQChart->axes(Qt::Vertical).constFirst()->setRange(0,100);
 
@@ -35,6 +43,8 @@ Tab4SensorChart::Tab4SensorChart(QWidget *parent)
 
     ui->pChartViewLayout->layout()->addWidget(pQChartView);
     pQChartView->chart()->setAxisX(pQDateTimeAxis, pIlluLine);
+    pQChartView->chart()->setAxisX(pQDateTimeAxis, pTempLine);
+    pQChartView->chart()->setAxisX(pQDateTimeAxis, pHumiLine);
 
     // QDateTime dateTime = QDateTime::currentDateTime();
     // pIlluLine->append(dateTime.toMSecsSinceEpoch(), 30);
@@ -58,7 +68,7 @@ void Tab4SensorChart::updateLastDateTime(bool bFlag)
         firstDateTime.setTime(time);
     }
     lastDateTime.setDate(date);
-    lastDateTime.setTime(time.addSecs(10*60));
+    lastDateTime.setTime(time.addSecs(1*60));
     pQDateTimeAxis->setRange(firstDateTime, lastDateTime);
 }
 void Tab4SensorChart::tab4RecvDataSlot(QStringList strList)
@@ -69,12 +79,16 @@ void Tab4SensorChart::tab4RecvDataSlot(QStringList strList)
     //strList[4] = "20.1" //temp
     //strList[5] = "30.2" //humi
     QDateTime dateTime = QDateTime::currentDateTime();
+    if(dateTime > lastDateTime)
+        updateLastDateTime(true);
     pIlluLine->append(dateTime.toMSecsSinceEpoch(), strList[3].toInt());
-
-
+    pTempLine->append(dateTime.toMSecsSinceEpoch(), strList[4].toDouble());
+    pHumiLine->append(dateTime.toMSecsSinceEpoch(), strList[5].toDouble());
 }
 void Tab4SensorChart::on_pPBChartClear_clicked()
 {
     pIlluLine->clear();
+    pTempLine->clear();
+    pHumiLine->clear();
 }
 

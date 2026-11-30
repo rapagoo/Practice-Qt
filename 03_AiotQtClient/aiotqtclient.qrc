@@ -7,5 +7,8 @@
         <file>Image/plug_on.png</file>
         <file>Image/room.png</file>
         <file>Image/room1.png</file>
+        <file>Image/initDisplay_1.png</file>
+        <file>Image/initDisplay_2.png</file>
+        <file>Image/initDisplay.png</file>
     </qresource>
 </RCC>

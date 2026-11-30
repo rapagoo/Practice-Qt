@@ -21,12 +21,13 @@ void Tab3ControlPannel::on_pPBLamp_clicked(bool checked)
 {
     if(checked) {
         ui->pPBLamp->setChecked(false);
-        emit socketSendDataSig("[HM_CON]LAMPON");
+        emit socketSendDataSig("[HSR_QT]LAMPON");
 
     } else {
         ui->pPBLamp->setChecked(true);
-        emit socketSendDataSig("[HM_CON]LAMPOFF");
+        emit socketSendDataSig("[HSR_QT]LAMPOFF");
     }
+
 }
 
 
@@ -34,11 +35,11 @@ void Tab3ControlPannel::on_pPBPlug_clicked(bool checked)
 {
     if(checked) {
         ui->pPBPlug->setChecked(false);
-        emit socketSendDataSig("[KSH_ARD]PLUGON");
+        emit socketSendDataSig("[HSR_QT]PLUGON");
 
     } else {
         ui->pPBPlug->setChecked(true);
-        emit socketSendDataSig("[KSH_ARD]PLUGOFF");
+        emit socketSendDataSig("[HSR_QT]PLUGOFF");
     }
 }
 void Tab3ControlPannel::tab3RecvDataSlot(QStringList strList)
@@ -46,14 +47,13 @@ void Tab3ControlPannel::tab3RecvDataSlot(QStringList strList)
     if(strList[2] == "LAMPON") {
         ui->pPBLamp->setChecked(true);
         ui->pPBLamp->setPalette(vpalettOn);
-    } else if(strList[2] == "LAMPOFF"){
+    } else if(strList[2] == "LAMPOFF") {
         ui->pPBLamp->setChecked(false);
         ui->pPBLamp->setPalette(vpalettOff);
-    }
-    else if(strList[2] == "PLUGON") {
+    } else if(strList[2] == "PLUGON") {
         ui->pPBPlug->setChecked(true);
         ui->pPBPlug->setPalette(vpalettOn);
-    } else if(strList[2] == "PLUGOFF"){
+    } else if(strList[2] == "PLUGOFF") {
         ui->pPBPlug->setChecked(false);
         ui->pPBPlug->setPalette(vpalettOff);
     }

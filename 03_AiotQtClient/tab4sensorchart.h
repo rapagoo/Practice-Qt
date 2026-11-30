@@ -19,7 +19,6 @@
 QT_CHARTS_USE_NAMESPACE
 #endif
 
-
 namespace Ui {
 class Tab4SensorChart;
 }
@@ -36,8 +35,8 @@ private:
     Ui::Tab4SensorChart *ui;
     QChart *pQChart;
     QLineSeries *pIlluLine;
-
-
+    QLineSeries *pTempLine;
+    QLineSeries *pHumiLine;
     QChartView *pQChartView;
     QDateTimeAxis *pQDateTimeAxis;
     QDateTime firstDateTime;

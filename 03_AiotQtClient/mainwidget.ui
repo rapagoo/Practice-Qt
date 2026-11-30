@@ -19,6 +19,9 @@
      <property name="currentIndex">
       <number>0</number>
      </property>
+     <property name="tabBarAutoHide">
+      <bool>false</bool>
+     </property>
      <widget class="QWidget" name="pTab1">
       <attribute name="title">
        <string>Tab 1</string>
@@ -36,7 +39,22 @@
      </widget>
      <widget class="QWidget" name="pTab4">
       <attribute name="title">
-       <string>pTab 4</string>
+       <string>Tab 4</string>
+      </attribute>
+     </widget>
+     <widget class="QWidget" name="pTab5">
+      <attribute name="title">
+       <string>Tab 5</string>
+      </attribute>
+     </widget>
+     <widget class="QWidget" name="pTab6">
+      <attribute name="title">
+       <string>Tab 6</string>
+      </attribute>
+     </widget>
+     <widget class="QWidget" name="pTab7">
+      <attribute name="title">
+       <string>Tab 7</string>
       </attribute>
      </widget>
     </widget>

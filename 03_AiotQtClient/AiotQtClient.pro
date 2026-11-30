@@ -1,4 +1,4 @@
-QT += widgets network charts
+QT += widgets network charts sql webenginewidgets
 
 CONFIG += c++17
 
@@ -15,7 +15,9 @@ SOURCES += \
     tab1devicecontrol.cpp \
     tab2socketclient.cpp \
     tab3controlpannel.cpp \
-    tab4sensorchart.cpp
+    tab4sensorchart.cpp \
+    tab5sensordatabase.cpp \
+    tab6webcamera.cpp
 
 HEADERS += \
     keyboard.h \
@@ -25,7 +27,9 @@ HEADERS += \
     tab1devicecontrol.h \
     tab2socketclient.h \
     tab3controlpannel.h \
-    tab4sensorchart.h
+    tab4sensorchart.h \
+    tab5sensordatabase.h \
+    tab6webcamera.h
 
 FORMS += \
     keyboard.ui \
@@ -33,7 +37,9 @@ FORMS += \
     tab1devicecontrol.ui \
     tab2socketclient.ui \
     tab3controlpannel.ui \
-    tab4sensorchart.ui
+    tab4sensorchart.ui \
+    tab5sensordatabase.ui \
+    tab6webcamera.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
