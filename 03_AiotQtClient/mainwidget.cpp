@@ -25,7 +25,10 @@ MainWidget::MainWidget(QWidget *parent)
     pTab6WebCamera = new Tab6WebCamera(ui->pTab6);
     ui->pTab6->setLayout(pTab6WebCamera->layout());
 
-    ui->pTabWidget->setCurrentIndex(5);
+    pTab7CamOpencv = new Tab7CamOpencv(ui->pTab7);
+    ui->pTab7->setLayout(pTab7CamOpencv->layout());
+
+    ui->pTabWidget->setCurrentIndex(6);
 
     connect(pTab2SocketClient, SIGNAL(ledWriteSig(int)), pTab1DeviceControl->getpDialLed(),SLOT(setValue(int)));
     connect(pTab1DeviceControl, SIGNAL(socketWriteDataSig(QString)),pTab2SocketClient->getpSocketClient(), SLOT(socketWriteDataSlot(QString)));
@@ -34,6 +37,7 @@ MainWidget::MainWidget(QWidget *parent)
     connect(pTab2SocketClient, SIGNAL(tab4RecvDataSig(QStringList)),pTab4SensorChart, SLOT(tab4RecvDataSlot(QStringList)));
     connect(pTab2SocketClient, SIGNAL(tab5RecvDataSig(QStringList)),pTab5SensorDatabase, SLOT(tab5RecvDataSlot(QStringList)));
     connect(pTab2SocketClient, SIGNAL(tab6RecvDataSig(QStringList)),pTab6WebCamera, SLOT(tab6RecvDataSlot(QStringList)));
+    connect(pTab7CamOpencv->getpWebCamThread(), SIGNAL(socketSendDataSig(QString)), pTab2SocketClient->getpSocketClient(), SLOT(socketWriteDataSlot(QString)));
 
 
 }
