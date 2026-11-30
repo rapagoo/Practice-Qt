@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>530</width>
-    <height>411</height>
+    <width>526</width>
+    <height>417</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -32,6 +32,11 @@
      <widget class="QWidget" name="pTab3">
       <attribute name="title">
        <string>Tab 3</string>
+      </attribute>
+     </widget>
+     <widget class="QWidget" name="pTab4">
+      <attribute name="title">
+       <string>pTab 4</string>
       </attribute>
      </widget>
     </widget>

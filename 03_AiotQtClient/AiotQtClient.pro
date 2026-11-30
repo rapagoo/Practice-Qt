@@ -1,4 +1,4 @@
-QT += widgets network
+QT += widgets network charts
 
 CONFIG += c++17
 
@@ -14,7 +14,8 @@ SOURCES += \
     socketclient.cpp \
     tab1devicecontrol.cpp \
     tab2socketclient.cpp \
-    tab3controlpanel.cpp
+    tab3controlpannel.cpp \
+    tab4sensorchart.cpp
 
 HEADERS += \
     keyboard.h \
@@ -23,14 +24,16 @@ HEADERS += \
     socketclient.h \
     tab1devicecontrol.h \
     tab2socketclient.h \
-    tab3controlpanel.h
+    tab3controlpannel.h \
+    tab4sensorchart.h
 
 FORMS += \
     keyboard.ui \
     mainwidget.ui \
     tab1devicecontrol.ui \
     tab2socketclient.ui \
-    tab3controlpanel.ui
+    tab3controlpannel.ui \
+    tab4sensorchart.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

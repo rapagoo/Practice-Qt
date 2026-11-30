@@ -38,6 +38,8 @@ private:
 
 signals:
     void ledWriteSig(int);
+    void tab3RecvDataSig(QStringList);
+    void tab4RecvDataSig(QStringList);
 };
 
 #endif // TAB2SOCKETCLIENT_H
