@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <tab1devicecontrol.h>
+#include <tab2socketclient.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,5 +22,6 @@ public:
 private:
     Ui::MainWidget *ui;
     Tab1DeviceControl *pTab1DeviceControl;
+    Tab2SocketClient *pTab2SocketClient;
 };
 #endif // MAINWIDGET_H

@@ -27,6 +27,10 @@ private slots:
     void updateCheckBoxSlot(int);
     void updateCheckBoxMouseSlot(int);
 
+    void on_pPBLedClear_clicked();
+
+    void on_pPBKeyClear_clicked();
+
 private:
     Ui::Tab1DeviceControl *ui;
     KeyLed *pKeyLed;

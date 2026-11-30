@@ -97,3 +97,19 @@ void Tab1DeviceControl::updateCheckBoxMouseSlot(int keyNo)
     ui->pLNKey->display(lcdData);
     ui->pDialLed->setValue(lcdData);
 }
+
+void Tab1DeviceControl::on_pPBLedClear_clicked()
+{
+    ui->pDialLed->setValue(0);
+}
+
+void Tab1DeviceControl::on_pPBKeyClear_clicked()
+{
+    for(int i=0;i<keyCount;i++)
+    {
+        if(pQCheckBox[i]->isChecked())
+            pQCheckBox[i]->setChecked(false);
+    }
+    ui->pLNKey->display(0);
+}
+

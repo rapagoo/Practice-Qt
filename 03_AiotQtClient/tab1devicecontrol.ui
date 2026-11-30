@@ -15,9 +15,9 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_2">
    <item>
-    <layout class="QVBoxLayout" name="verticalLayout">
+    <layout class="QVBoxLayout" name="verticalLayout" stretch="1,4,1,4">
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout" stretch="4,4,1">
+      <layout class="QHBoxLayout" name="horizontalLayout" stretch="4,3,1,1,1">
        <item>
         <widget class="QPushButton" name="pPBTimerStart">
          <property name="text">
@@ -63,6 +63,20 @@
            <string>2000</string>
           </property>
          </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pPBLedClear">
+         <property name="text">
+          <string>led Clear</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pPBKeyClear">
+         <property name="text">
+          <string>key Clear</string>
+         </property>
         </widget>
        </item>
        <item>

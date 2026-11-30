@@ -1,4 +1,4 @@
-QT += widgets
+QT += widgets network
 
 CONFIG += c++17
 
@@ -7,19 +7,24 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    keyboard.cpp \
     keyled.cpp \
     main.cpp \
     mainwidget.cpp \
+    socketclient.cpp \
     tab1devicecontrol.cpp \
     tab2socketclient.cpp
 
 HEADERS += \
+    keyboard.h \
     keyled.h \
     mainwidget.h \
+    socketclient.h \
     tab1devicecontrol.h \
     tab2socketclient.h
 
 FORMS += \
+    keyboard.ui \
     mainwidget.ui \
     tab1devicecontrol.ui \
     tab2socketclient.ui
