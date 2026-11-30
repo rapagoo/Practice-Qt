@@ -4,3 +4,8 @@ build/
 moc_*
 ui_*.h
 .qtcreator/
+.qmake.stash
+# qmake가 만드는 Makefile (opencv 폴더의 Makefile은 직접 작성)
+01_widgets/**/Makefile
+03_AiotQtClient/Makefile
+04_SensorManHSR/Makefile
